@@ -23,7 +23,8 @@ Write a weight as four bytes over `ui_in[3:0]` (address) and `uio_in` (data) wit
 as the write strobe. Address 4 selects the operation: 0 none, 1 LTP, 2 LTD. Read back on
 `uo_out` with the same address. Address 5 returns status.
 
-Example: write `0x00010000` (1.0), set op to 1, read back `0x00010100` — the weight grew.
+Example: write `0x00010000` (1.0), set op to 1, read back `0x00018000` (1.5) — the weight grew by 0.5.
+Set op to 2 instead and the weight loses one sixty-fourth: `0x00010000` reads back as `0x0000FC00`.
 
 ## Area and timing
 
